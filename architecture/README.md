@@ -7,30 +7,50 @@ The architecture separates application execution from persistent storage, allowi
 ## Logical Architecture Diagram
 ```mermaid
 flowchart TD
-    A[Desktop and Laptop Clients]
-    B[Mobile Clients]
-
-    A --> C[Local Area Network]
-    B --> C
-
-    C --> D
+    A("Desktop / Laptop<br/>Client devices")
+    B("Mobile Devices<br/>Application access")
+    C("Local Area Network<br/>TCP/IP")
 
     subgraph SERVER["Physical Unraid Server"]
-        D --> E[Network File Services]
-        D --> F[Docker Environment]
+        direction TB
 
-        E --> G[SMB / NFS]
-        E --> H[User Access Permissions]
+        D("Unraid OS")
+        E("File Services<br/>SMB / NFS<br/>Permissions")
 
-        F --> I[Jellyfin]
-        F --> J[Immich]
+        subgraph DOCKER["Docker Environment"]
+            direction LR
+            I("Jellyfin<br/>Media")
+            J("Immich<br/>Photos")
+        end
 
-        G --> K[Centralized Storage]
-        H -. Access Control .-> K
+        K("Centralized Storage<br/>Shared directories · Persistent data")
 
-        I <-->|Volume Mapping| K
-        J <-->|Volume Mapping| K
+        D --- E
+        D --- DOCKER
+
+        E -.- K
+        I -.- K
+        J -.- K
     end
+
+    A --- C
+    B --- C
+    C --- D
+
+    classDef network fill:#18212e,stroke:#64748b,color:#f1f5f9,stroke-width:1.5px;
+    classDef host fill:#352416,stroke:#e87c24,color:#fff7ed,stroke-width:2px;
+    classDef storage fill:#102b20,stroke:#22c55e,color:#f0fdf4,stroke-width:1.5px;
+    classDef application fill:#1b304c,stroke:#3b82f6,color:#eff6ff,stroke-width:1.5px;
+
+    class A,B,C network;
+    class D host;
+    class E,K storage;
+    class I,J application;
+
+    style SERVER fill:transparent,stroke:#94a3b8,stroke-width:1.5px,stroke-dasharray:5 5
+    style DOCKER fill:#111d30,stroke:#3b82f6,color:#eff6ff,stroke-width:1.5px
+
+    linkStyle default stroke:#94a3b8,stroke-width:1.5px
 ```
 ## Infrastructure Components 
 | Component | Function |
