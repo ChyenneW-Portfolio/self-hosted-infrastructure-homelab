@@ -71,6 +71,10 @@ Jellyfin and Immich are integrated with storage directories managed by Unraid, a
 - Access managment
 - Infrastructure troubleshooting
 - Technical documentation 
+
+## Project Documentation
+
+- [System Architecture](architecture/README.me
   
 ## Project Timeline
 
